@@ -4,6 +4,8 @@
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
+// WIN32_LEAN_AND_MEAN 下 windows.h 不带 objidl.h，GdiplusBitmap.h 需要 IStream。
+#include <objidl.h>
 #include <gdiplus.h>
 
 #include <algorithm>
