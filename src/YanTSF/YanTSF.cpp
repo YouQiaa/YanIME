@@ -781,9 +781,12 @@ STDAPI DllRegisterServer() {
     if (SUCCEEDED(hr) && profileMgr) {
       const wchar_t* desc = L"砚 Yan";
       // 图标路径留空（后续品牌化时指向 DLL 内资源）；语言 zh-CN (0x0804)。
+      // RegisterProfile 共 12 个参数：…图标文件/长度/索引、替代 HKL、
+      // 首选布局（须为 0）、是否默认启用、标志。
       hr = profileMgr->RegisterProfile(
           yan::CLSID_YanTextService, 0x0804, yan::GUID_YanProfile, desc,
-          static_cast<ULONG>(wcslen(desc)), nullptr, 0, 0, nullptr, 0);
+          static_cast<ULONG>(wcslen(desc)), nullptr, 0, 0, nullptr, 0, TRUE,
+          0);
       profileMgr->Release();
     }
 
